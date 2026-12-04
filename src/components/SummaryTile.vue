@@ -73,6 +73,7 @@ const dark = computed(() => props.index % 5 === 4)
 }
 
 .tile__art--logo {
+  aspect-ratio: 1 / 1;
   background: #fff;
   border: 1px solid var(--clr-rule);
 }
