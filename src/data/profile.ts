@@ -23,6 +23,8 @@ export interface TimelineEntry {
   note?: string
   /** Imported image URL shown on the employment tile in place of the solid colour */
   logo?: string
+  /** Organisation website; the tile's logo and title link to it */
+  url?: string
   kind: 'work' | 'study'
 }
 
@@ -114,6 +116,7 @@ export const profile: Profile = {
       title: 'Software developer, Vue.js and Laravel',
       org: 'Dzango Technologies',
       logo: dzangoLogo,
+      url: 'https://dzango.com/',
       place: 'Sanepa, Lalitpur',
       kind: 'work',
     },
@@ -123,8 +126,8 @@ export const profile: Profile = {
       title: 'Junior frontend developer, Vue.js',
       org: 'Starter Nepal Pvt. Ltd.',
       logo: starterNepalLogo,
+      url: 'https://starternepal.com/#/',
       place: 'Teku, Kathmandu',
-      note: 'Started as a three-month intern and stayed on for six months as a junior Vue.js developer.',
       kind: 'work',
     },
     {

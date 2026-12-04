@@ -29,7 +29,8 @@ src/
     SummaryTile.vue            coloured tile card used in Employment and Projects
     SocialLinks.vue            round email / GitHub / LinkedIn icons
     EmploymentSection.vue      work history as tiles
-    ProjectsSection.vue        professional and university projects as tiles
+    ProjectsSection.vue        professional projects as tiles
+    AcademicSection.vue        university projects as plain text cards
     AboutSection.vue           current role, skills, education
     ContactSection.vue         footer with email and links
 ```

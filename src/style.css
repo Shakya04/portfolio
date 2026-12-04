@@ -162,8 +162,14 @@ a {
   gap: 2.5rem 1.75rem;
 }
 
+/* Wider columns so long company names fit on one line */
+.tile-row--wide {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 300px));
+}
+
 @media (max-width: 420px) {
-  .tile-row {
+  .tile-row,
+  .tile-row--wide {
     grid-template-columns: minmax(0, 260px);
   }
 }
