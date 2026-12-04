@@ -1,27 +1,29 @@
 :root {
-  /* Palette: Kathmandu at dusk, marigold garlands */
-  --ink: #1b2340;        /* indigo night: hero, headings */
-  --ink-soft: #2c3658;   /* raised surfaces on ink */
-  --paper: #e9ece4;      /* cool stone: page background */
-  --paper-deep: #dde1d6; /* quiet bands */
-  --marigold: #e89a12;   /* garland accent, used sparingly */
-  --marigold-deep: #8a5a06; /* marigold for text on paper (AA) */
-  --moss: #4f5d3f;       /* secondary text on paper */
-  --mist: #b9c0d3;       /* secondary text on ink */
+  /* Clean white pages, a dark translucent header and a blueprint-blue hero */
+  --clr-text: #272727;
+  --clr-muted: #6b6b6b;
+  --clr-bg: #fff;
+  --clr-rule: #e4e4e4;
+  --clr-header: rgb(33 33 33 / 0.66);
+  --clr-footer: #1a1a1a;
+  --clr-link: #297acc;
 
-  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Literata', Georgia, 'Times New Roman', serif;
+  --blueprint-deep: #0f2150;
+  --blueprint-mid: #24478f;
+  --blueprint-glow: #3a6bc4;
+  --blueprint-line: rgb(255 255 255 / 0.07);
 
-  /* Modular scale, ratio 1.333 */
-  --step--1: 0.8125rem;
-  --step-0: 1.0625rem;
-  --step-1: 1.4rem;
-  --step-2: 1.875rem;
-  --step-3: 2.5rem;
-  --step-hero: clamp(3.5rem, 11vw, 9.5rem);
+  /* Solid colours for the summary tiles, used in rotation */
+  --tile-1: #1b3a7a;
+  --tile-2: #f0523d;
+  --tile-3: #272727;
+  --tile-4: #297acc;
+  --tile-5: #f2c230;
 
-  --gutter: clamp(1.25rem, 5vw, 4rem);
-  --measure: 38em;
+  --ff: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --max-width: 1020px;
+  --header-h: 64px;
 }
 
 *,
@@ -32,80 +34,111 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
 }
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--step-0);
-  line-height: 1.65;
-  font-optical-sizing: auto;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--ff);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+}
+
+body.nav-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 h1,
 h2,
-h3 {
-  font-family: var(--font-display);
-  line-height: 1.1;
-  margin: 0;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
+h3,
 p {
   margin: 0;
 }
 
 a {
-  color: inherit;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-a:hover {
-  text-decoration-color: var(--marigold);
-  text-decoration-thickness: 2px;
+  color: var(--clr-link);
 }
 
 :focus-visible {
-  outline: 3px solid var(--marigold);
+  outline: 2px solid var(--clr-link);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
-.wrap {
+.container {
   width: 100%;
-  max-width: 72rem;
+  max-width: var(--max-width);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-inline: 1.5rem;
 }
 
 .section {
-  padding-block: clamp(4rem, 10vw, 7rem);
+  padding-block: 4.5rem;
 }
 
-.section-title {
-  font-size: var(--step-3);
-  font-variation-settings: 'wdth' 85;
+/* Centred, upper-case, letter-spaced section heading */
+.section-heading {
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 4px;
   margin-bottom: 2.5rem;
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--clr-rule);
+  margin: 0;
+}
+
+.pill-btn {
+  display: inline-block;
+  padding: 0.85em 2.4em;
+  border-radius: 999px;
+  background: var(--clr-text);
+  color: #fff;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: background-color 200ms;
+}
+
+.pill-btn:hover {
+  background: var(--blueprint-mid);
 }
 
 .skip-link {
   position: absolute;
   left: 1rem;
   top: -4rem;
-  background: var(--marigold);
-  color: var(--ink);
+  background: #fff;
+  color: var(--clr-text);
   padding: 0.5rem 1rem;
-  font-family: var(--font-display);
-  z-index: 10;
+  z-index: 2000;
 }
 
 .skip-link:focus {
   top: 1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -118,5 +151,19 @@ a:hover {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* A centred row of summary tiles that wraps on small screens */
+.tile-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 220px));
+  justify-content: center;
+  gap: 2.5rem 1.75rem;
+}
+
+@media (max-width: 420px) {
+  .tile-row {
+    grid-template-columns: minmax(0, 260px);
   }
 }
