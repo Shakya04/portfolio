@@ -10,8 +10,12 @@ const props = defineProps<{
   details?: string[]
   /** Optional logo image; drawn on a white tile instead of the solid colour */
   image?: string
+  /** Optional external link for the tile art and title, opened in a new tab */
+  href?: string
   /** Position in the row; picks the tile colour */
   index: number
+  /** Hide the coloured block and show only the text */
+  plain?: boolean
 }>()
 
 const open = ref(false)
@@ -22,16 +26,34 @@ const dark = computed(() => props.index % 5 === 4)
 </script>
 
 <template>
-  <article class="tile">
-    <div v-if="image" class="tile__art tile__art--logo" aria-hidden="true">
-      <img :src="image" alt="" loading="lazy" />
-    </div>
-    <div v-else class="tile__art" :class="{ 'tile__art--dark': dark }" :style="{ background: colour }" aria-hidden="true">
-      <span>{{ label }}</span>
-    </div>
-    <p v-if="meta" class="tile__meta">{{ meta }}</p>
-    <h3 class="tile__title">{{ title }}</h3>
+  <article class="tile" :class="{ 'tile--plain': plain }">
+    <!-- The art duplicates the title link, so it is hidden from keyboard and screen readers -->
+    <component
+      v-if="!plain"
+      :is="href ? 'a' : 'div'"
+      class="tile__art"
+      :class="image ? 'tile__art--logo' : { 'tile__art--dark': dark }"
+      :style="image ? undefined : { background: colour }"
+      :href="href"
+      :target="href ? '_blank' : undefined"
+      :rel="href ? 'noopener' : undefined"
+      :tabindex="href ? -1 : undefined"
+      aria-hidden="true"
+    >
+      <img v-if="image" :src="image" alt="" loading="lazy" />
+      <span v-else>{{ label }}</span>
+    </component>
+    <!-- Image tiles show meta above the title; plain tiles show it below the excerpt -->
+    <p v-if="meta && !plain" class="tile__meta">{{ meta }}</p>
+    <h3 class="tile__title">
+      <a v-if="href" :href="href" target="_blank" rel="noopener">
+        {{ title }}
+        <span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+      <template v-else>{{ title }}</template>
+    </h3>
     <p class="tile__excerpt">{{ excerpt }}</p>
+    <p v-if="meta && plain" class="tile__meta">{{ meta }}</p>
     <template v-if="details?.length">
       <button
         class="tile__more"
@@ -52,6 +74,10 @@ const dark = computed(() => props.index % 5 === 4)
 <style scoped>
 .tile {
   text-align: left;
+}
+
+.tile--plain .tile__meta {
+  margin-top: 0.5rem;
 }
 
 .tile__art {
@@ -98,6 +124,16 @@ const dark = computed(() => props.index % 5 === 4)
   font-size: 1.15rem;
   font-weight: 600;
   line-height: 1.3;
+}
+
+.tile__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tile__title a:hover {
+  color: var(--clr-link);
+  text-decoration: underline;
 }
 
 .tile__excerpt {

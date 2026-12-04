@@ -12,13 +12,14 @@ const work = computed(() => props.entries.filter((e) => e.kind === 'work'))
   <section id="employment" class="section" aria-labelledby="employment-title">
     <div class="container">
       <h2 id="employment-title" class="section-heading">Employment</h2>
-      <div class="tile-row">
+      <div class="tile-row tile-row--wide">
         <SummaryTile
           v-for="(e, i) in work"
           :key="e.title"
           :index="i"
           :label="e.org"
           :image="e.logo"
+          :href="e.url"
           :title="e.org"
           :excerpt="e.title"
           :meta="`${e.start} – ${e.end} · ${e.place}`"
