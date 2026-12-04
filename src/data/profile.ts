@@ -1,0 +1,157 @@
+export interface Link {
+  label: string
+  href: string
+}
+
+export interface Project {
+  name: string
+  summary: string
+  details?: string[]
+  context?: string
+  stack?: string[]
+}
+
+export interface TimelineEntry {
+  start: string
+  end: string
+  title: string
+  org: string
+  place: string
+  note?: string
+  kind: 'work' | 'study'
+}
+
+export interface Profile {
+  name: string
+  role: string
+  location: string
+  intro: string
+  current: string
+  email: string
+  links: Link[]
+  professionalProjects: Project[]
+  academicProjects: Project[]
+  timeline: TimelineEntry[]
+  skills: { group: string; items: string[] }[]
+}
+
+export const profile: Profile = {
+  name: 'Gaurav Shakya',
+  role: 'Full stack developer',
+  location: 'Bhotebahal, Kathmandu',
+  intro:
+    'I build Vue front ends on Laravel back ends: the screens a billing counter, a hospital ward or a traveller relies on every day.',
+  current: 'Software developer at Dzango Technologies, Sanepa, Lalitpur',
+  email: 'gaurav404@proton.me',
+  links: [
+    { label: 'GitHub', href: 'https://github.com/Shakya04' },
+    { label: 'LinkedIn', href: 'https://linkedin.com/in/gaurv04' },
+  ],
+  professionalProjects: [
+    {
+      name: 'Restaurant management system',
+      summary:
+        'A web system that runs a restaurant end to end, from taking an order to closing the bill.',
+      details: [
+        'Order management, inventory tracking, staff management, billing and payments.',
+        'Built with a team of developers and stakeholders to ship on time and meet Inland Revenue Department (IRD) billing rules.',
+      ],
+      stack: ['Vue.js', 'Laravel'],
+    },
+    {
+      name: 'Hospital management system',
+      summary:
+        'Patient records, staff, lab tests and billing in one place, with the reports a hospital needs to run.',
+      details: [
+        'Patient record management and staff management.',
+        'Lab test records, billing and payment processing, and report generation.',
+      ],
+      stack: ['Vue.js', 'Laravel'],
+    },
+    {
+      name: 'Trailofdays',
+      summary:
+        'A travel management app for tracking journeys, keeping travel documents linked to each trip, and setting the travel rules that apply.',
+      details: ['Travel history and stay rules monitored from an interactive dashboard.'],
+      stack: ['Vue.js', 'Laravel'],
+    },
+    {
+      name: 'WineDecider',
+      summary:
+        'A wine discovery platform for finding and comparing wines, keeping track of a cellar, and getting alerts on favourite wines and offers.',
+      stack: ['Vue.js', 'Laravel'],
+    },
+  ],
+  academicProjects: [
+    {
+      name: 'Movie reviews with sentiment analysis',
+      summary: 'A movie review site that reads the mood of each review with machine learning.',
+      context: 'Seventh semester group project',
+      stack: ['Python', 'Django'],
+    },
+    {
+      name: 'Class.io',
+      summary: 'A hybrid learning platform for classes that meet both online and in person.',
+      context: 'Eighth semester group project',
+      stack: ['Python'],
+    },
+    {
+      name: 'Notepad clone',
+      summary: 'A desktop text editor modelled on Windows Notepad.',
+      context: 'Third semester group project',
+      stack: ['Java'],
+    },
+  ],
+  timeline: [
+    {
+      start: '2023',
+      end: 'Now',
+      title: 'Software developer, Vue.js and Laravel',
+      org: 'Dzango Technologies',
+      place: 'Sanepa, Lalitpur',
+      kind: 'work',
+    },
+    {
+      start: '2022',
+      end: '2023',
+      title: 'Junior frontend developer, Vue.js',
+      org: 'Starter Nepal Pvt. Ltd.',
+      place: 'Teku, Kathmandu',
+      note: 'Started as a three-month intern and stayed on for six months as a junior Vue.js developer.',
+      kind: 'work',
+    },
+    {
+      start: '2017',
+      end: '2022',
+      title: 'BSc in Computer Science and Information Technology',
+      org: 'National College of Computer Studies',
+      place: 'Paknajol',
+      note: 'First division',
+      kind: 'study',
+    },
+    {
+      start: '2015',
+      end: '2017',
+      title: '+2 in Science',
+      org: 'National Integrated College',
+      place: 'Dillibazar',
+      note: 'First division',
+      kind: 'study',
+    },
+    {
+      start: '2002',
+      end: '2015',
+      title: 'SLC',
+      org: 'Bhotebahal Deep High School',
+      place: 'Bhotebahal',
+      note: 'Distinction',
+      kind: 'study',
+    },
+  ],
+  skills: [
+    { group: 'Front end', items: ['Vue.js', 'JavaScript', 'HTML5', 'CSS3'] },
+    { group: 'Back end', items: ['Laravel', 'PHP'] },
+    { group: 'Tooling', items: ['Docker', 'Git'] },
+    { group: 'Scraping', items: ['Puppeteer', 'Cheerio'] },
+  ],
+}

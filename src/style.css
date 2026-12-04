@@ -1,0 +1,122 @@
+:root {
+  /* Palette: Kathmandu at dusk, marigold garlands */
+  --ink: #1b2340;        /* indigo night: hero, headings */
+  --ink-soft: #2c3658;   /* raised surfaces on ink */
+  --paper: #e9ece4;      /* cool stone: page background */
+  --paper-deep: #dde1d6; /* quiet bands */
+  --marigold: #e89a12;   /* garland accent, used sparingly */
+  --marigold-deep: #8a5a06; /* marigold for text on paper (AA) */
+  --moss: #4f5d3f;       /* secondary text on paper */
+  --mist: #b9c0d3;       /* secondary text on ink */
+
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Literata', Georgia, 'Times New Roman', serif;
+
+  /* Modular scale, ratio 1.333 */
+  --step--1: 0.8125rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.4rem;
+  --step-2: 1.875rem;
+  --step-3: 2.5rem;
+  --step-hero: clamp(3.5rem, 11vw, 9.5rem);
+
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --measure: 38em;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: var(--marigold);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(4rem, 10vw, 7rem);
+}
+
+.section-title {
+  font-size: var(--step-3);
+  font-variation-settings: 'wdth' 85;
+  margin-bottom: 2.5rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--marigold);
+  color: var(--ink);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-display);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
