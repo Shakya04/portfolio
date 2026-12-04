@@ -21,15 +21,17 @@ Add a project, job or skill there; the components pick it up automatically.
 ```
 src/
   data/profile.ts              content and types
-  style.css                    palette, type scale, shared styles
+  assets/                      portrait photo
+  style.css                    design tokens and shared classes
   App.vue                      page layout
   components/
-    SiteHero.vue               nav, name, intro
-    MarigoldGarland.vue        the animated garland in the hero
-    ProjectsSection.vue        professional and university projects
-    TimelineSection.vue        work and education timeline
-    SkillsSection.vue          skills
-    ContactSection.vue         email, links, footer
+    SiteHero.vue               fixed header, blueprint hero, intro
+    SummaryTile.vue            coloured tile card used in Employment and Projects
+    SocialLinks.vue            round email / GitHub / LinkedIn icons
+    EmploymentSection.vue      work history as tiles
+    ProjectsSection.vue        professional and university projects as tiles
+    AboutSection.vue           current role, skills, education
+    ContactSection.vue         footer with email and links
 ```
 
 ## Deploying

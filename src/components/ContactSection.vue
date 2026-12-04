@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { Link } from '../data/profile'
+import SocialLinks from './SocialLinks.vue'
 
-const props = defineProps<{ email: string; links: Link[]; location: string }>()
+const props = defineProps<{ name: string; email: string; links: Link[]; location: string }>()
 
 const copied = ref(false)
 let timer: number | undefined
@@ -22,96 +23,113 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer id="contact" class="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h2 id="contact-title" class="contact__title">Building something with Vue or Laravel? Let’s talk.</h2>
+  <footer id="contact" class="footer" aria-labelledby="contact-title">
+    <div class="container footer__inner">
+      <h2 id="contact-title" class="footer__title">Get in touch</h2>
+      <p>
+        <a class="footer__mail" :href="`mailto:${email}`">{{ email }}</a>
+      </p>
+      <button type="button" class="footer__copy" @click="copyEmail">
+        {{ copied ? 'Copied' : 'Copy email' }}
+      </button>
+      <span class="visually-hidden" aria-live="polite">{{ copied ? 'Email address copied' : '' }}</span>
 
-      <div class="contact__email">
-        <a :href="`mailto:${email}`">{{ email }}</a>
-        <button type="button" class="copy" @click="copyEmail">
-          {{ copied ? 'Copied' : 'Copy email' }}
-        </button>
-        <span class="visually-hidden" aria-live="polite">{{ copied ? 'Email address copied' : '' }}</span>
-      </div>
+      <SocialLinks :email="email" :links="links" light />
 
-      <ul class="contact__links">
-        <li v-for="l in links" :key="l.href">
-          <a :href="l.href" target="_blank" rel="noopener">{{ l.label }}</a>
-        </li>
-      </ul>
+      <hr class="footer__rule" />
 
-      <p class="contact__foot">{{ location }}, Nepal. © {{ year }} Gaurav Shakya</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#home">Back to top</a>
+        <a href="#employment">Employment</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+      </nav>
+      <p class="footer__copyright">© {{ year }} {{ name }} · {{ location }}, Nepal</p>
     </div>
   </footer>
 </template>
 
 <style scoped>
-.contact {
-  background: var(--ink);
-  color: var(--paper);
-  padding-block: clamp(4rem, 10vw, 7rem) 2.5rem;
+.footer {
+  background: var(--clr-footer);
+  color: rgb(255 255 255 / 0.7);
+  padding-block: 4rem 2.5rem;
+  text-align: center;
 }
 
-.contact__title {
-  font-size: clamp(2rem, 5.5vw, 4rem);
-  font-variation-settings: 'wdth' 80;
-  max-width: 14em;
-  line-height: 1.02;
+.footer__inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
 }
 
-.contact__email {
-  margin-top: 2.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.5rem;
-  font-family: var(--font-display);
-  font-size: var(--step-2);
-  font-weight: 600;
+.footer__title {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 4px;
 }
 
-.contact__email a {
-  color: var(--marigold);
-  overflow-wrap: anywhere;
+.footer__mail {
+  color: #fff;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 300;
+  text-decoration: none;
+  word-break: break-word;
 }
 
-.copy {
-  font: 600 var(--step--1) / 1 var(--font-display);
-  color: var(--paper);
-  background: none;
-  border: 1.5px solid var(--mist);
+.footer__mail:hover {
+  text-decoration: underline;
+}
+
+.footer__copy {
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / 0.3);
   border-radius: 999px;
-  padding: 0.55rem 1rem;
+  color: rgb(255 255 255 / 0.8);
+  font: inherit;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 0.45em 1.4em;
   cursor: pointer;
 }
 
-.copy:hover {
-  border-color: var(--marigold);
-  color: var(--marigold);
+.footer__copy:hover {
+  border-color: #fff;
+  color: #fff;
 }
 
-.contact__links {
-  list-style: none;
-  padding: 0;
-  margin: 2rem 0 0;
+.footer__rule {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  margin: 1.5rem 0 0.5rem;
+}
+
+.footer__nav {
   display: flex;
-  gap: 1.75rem;
-  font-family: var(--font-display);
-  font-size: var(--step-1);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
 }
 
-.contact__foot {
-  margin-top: 5rem;
-  color: var(--mist);
-  font-size: var(--step--1);
+.footer__nav a {
+  color: rgb(255 255 255 / 0.7);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+.footer__nav a:hover {
+  color: #fff;
+}
+
+.footer__copyright {
+  font-size: 0.8rem;
+  color: rgb(255 255 255 / 0.45);
 }
 </style>
