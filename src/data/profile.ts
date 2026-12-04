@@ -1,3 +1,6 @@
+import dzangoLogo from '../assets/logos/dzango.jpeg'
+import starterNepalLogo from '../assets/logos/starter-nepal.jpeg'
+
 export interface Link {
   label: string
   href: string
@@ -18,6 +21,8 @@ export interface TimelineEntry {
   org: string
   place: string
   note?: string
+  /** Imported image URL shown on the employment tile in place of the solid colour */
+  logo?: string
   kind: 'work' | 'study'
 }
 
@@ -108,6 +113,7 @@ export const profile: Profile = {
       end: 'Now',
       title: 'Software developer, Vue.js and Laravel',
       org: 'Dzango Technologies',
+      logo: dzangoLogo,
       place: 'Sanepa, Lalitpur',
       kind: 'work',
     },
@@ -116,6 +122,7 @@ export const profile: Profile = {
       end: '2023',
       title: 'Junior frontend developer, Vue.js',
       org: 'Starter Nepal Pvt. Ltd.',
+      logo: starterNepalLogo,
       place: 'Teku, Kathmandu',
       note: 'Started as a three-month intern and stayed on for six months as a junior Vue.js developer.',
       kind: 'work',

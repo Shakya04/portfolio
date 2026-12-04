@@ -8,6 +8,8 @@ const props = defineProps<{
   excerpt: string
   meta?: string
   details?: string[]
+  /** Optional logo image; drawn on a white tile instead of the solid colour */
+  image?: string
   /** Position in the row; picks the tile colour */
   index: number
 }>()
@@ -21,7 +23,10 @@ const dark = computed(() => props.index % 5 === 4)
 
 <template>
   <article class="tile">
-    <div class="tile__art" :class="{ 'tile__art--dark': dark }" :style="{ background: colour }" aria-hidden="true">
+    <div v-if="image" class="tile__art tile__art--logo" aria-hidden="true">
+      <img :src="image" alt="" loading="lazy" />
+    </div>
+    <div v-else class="tile__art" :class="{ 'tile__art--dark': dark }" :style="{ background: colour }" aria-hidden="true">
       <span>{{ label }}</span>
     </div>
     <p v-if="meta" class="tile__meta">{{ meta }}</p>
@@ -65,6 +70,17 @@ const dark = computed(() => props.index % 5 === 4)
 
 .tile__art--dark {
   color: var(--clr-text);
+}
+
+.tile__art--logo {
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  border: 1px solid var(--clr-rule);
+}
+
+.tile__art--logo img {
+  width: 75%;
+  height: auto;
 }
 
 .tile:hover .tile__art {

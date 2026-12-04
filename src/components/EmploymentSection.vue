@@ -18,6 +18,7 @@ const work = computed(() => props.entries.filter((e) => e.kind === 'work'))
           :key="e.title"
           :index="i"
           :label="e.org"
+          :image="e.logo"
           :title="e.org"
           :excerpt="e.title"
           :meta="`${e.start} – ${e.end} · ${e.place}`"
