@@ -81,7 +81,7 @@ const dark = computed(() => props.index % 5 === 4)
 }
 
 .tile__art {
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
   padding: 1.25rem;
@@ -99,7 +99,6 @@ const dark = computed(() => props.index % 5 === 4)
 }
 
 .tile__art--logo {
-  aspect-ratio: 1 / 1;
   background: #fff;
   border: 1px solid var(--clr-rule);
 }
