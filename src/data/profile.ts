@@ -45,7 +45,7 @@ export interface Profile {
 export const profile: Profile = {
   name: 'Gaurav Shakya',
   role: 'Full stack developer',
-  location: 'Bhotebahal, Kathmandu',
+  location: 'Kathmandu',
   intro:
     'I build Vue front ends on Laravel back ends: the screens a billing counter, a hospital ward or a traveller relies on every day.',
   current: 'Software developer at Dzango Technologies, Sanepa, Lalitpur',
