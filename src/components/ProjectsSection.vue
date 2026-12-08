@@ -15,6 +15,7 @@ defineProps<{ projects: Project[] }>()
           :key="p.name"
           :index="i + 2"
           :label="p.name"
+          :href="p.url"
           :title="p.name"
           :excerpt="p.summary"
           :meta="p.stack?.join(' · ')"

@@ -12,6 +12,8 @@ export interface Project {
   details?: string[]
   context?: string
   stack?: string[]
+  /** Optional external link for the project tile, opened in a new tab */
+  url?: string
 }
 
 export interface TimelineEntry {
@@ -63,7 +65,7 @@ export const profile: Profile = {
         'Order management, inventory tracking, staff management, billing and payments.',
         'Built with a team of developers and stakeholders to ship on time and meet Inland Revenue Department (IRD) billing rules.',
       ],
-      stack: ['Vue.js', 'Laravel'],
+      stack: ['Vue.js', 'Dzango'],
     },
     {
       name: 'Hospital management system',
@@ -73,10 +75,11 @@ export const profile: Profile = {
         'Patient record management and staff management.',
         'Lab test records, billing and payment processing, and report generation.',
       ],
-      stack: ['Vue.js', 'Laravel'],
+      stack: ['Vue.js', 'Dzango'],
     },
     {
       name: 'Trailofdays',
+      url: 'https://app.trailofdays.com',
       summary:
         'A travel management app for tracking journeys, keeping travel documents linked to each trip, and setting the travel rules that apply.',
       details: ['Travel history and stay rules monitored from an interactive dashboard.'],
@@ -84,9 +87,10 @@ export const profile: Profile = {
     },
     {
       name: 'WineDecider',
+      url: 'https://winedecider.com',
       summary:
         'A wine discovery platform for finding and comparing wines, keeping track of a cellar, and getting alerts on favourite wines and offers.',
-      stack: ['Vue.js', 'Laravel'],
+      stack: ['Livewire', 'Laravel'],
     },
   ],
   academicProjects: [
