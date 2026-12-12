@@ -40,10 +40,11 @@ const year = new Date().getFullYear()
 
       <nav class="footer__nav" aria-label="Footer">
         <a href="#home">Back to top</a>
+        <a href="#about">About</a>
         <a href="#employment">Employment</a>
         <a href="#projects">Projects</a>
         <a href="#academic">Academic</a>
-        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
       </nav>
       <p class="footer__copyright">© {{ year }} {{ name }} · {{ location }}, Nepal</p>
     </div>

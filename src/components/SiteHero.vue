@@ -4,18 +4,17 @@ import type { Profile } from '../data/profile'
 import SocialLinks from './SocialLinks.vue'
 import photo from '../assets/me.jpg'
 
-const props = defineProps<{ profile: Profile }>()
+defineProps<{ profile: Profile }>()
 
 const nav = [
   { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
   { label: 'Employment', href: '#employment' },
   { label: 'Projects', href: '#projects' },
   { label: 'Academic', href: '#academic' },
-  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ]
-
-const firstName = props.profile.name.split(' ')[0]
 
 const open = ref(false)
 watch(open, (v) => document.body.classList.toggle('nav-open', v))
@@ -53,19 +52,16 @@ onBeforeUnmount(() => {
   </header>
 
   <div id="home" class="blueprint">
-    <p class="blueprint__name"><span>{{ profile.name }}</span></p>
+    <h1 class="blueprint__name"><span>{{ profile.name }}</span></h1>
     <p class="blueprint__role">{{ profile.role }} · {{ profile.location }}</p>
-    <a class="blueprint__scroll" href="#intro" aria-label="Scroll to introduction"></a>
+    <a class="blueprint__scroll" href="#about" aria-label="Scroll to about me"></a>
   </div>
 
-  <section id="intro" class="intro container" aria-labelledby="intro-title">
-    <h1 id="intro-title" class="intro__title">
-      <strong>Hi, I’m {{ firstName }}</strong>, a {{ profile.role.toLowerCase() }} working with Vue.js
-      and Laravel.
-    </h1>
-    <p class="intro__text">{{ profile.intro }}</p>
+  <section id="about" class="about container" aria-labelledby="about-title">
+    <h2 id="about-title" class="section-heading about__heading">About me</h2>
+    <p class="about__text">Currently: {{ profile.current }}</p>
     <img
-      class="intro__photo"
+      class="about__photo"
       :src="photo"
       :alt="`Portrait of ${profile.name}`"
       width="200"
@@ -129,7 +125,7 @@ onBeforeUnmount(() => {
   display: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .nav-toggle {
     display: block;
     position: relative;
@@ -305,8 +301,8 @@ onBeforeUnmount(() => {
   }
 }
 
-/* Intro: centred statement, round photo, icons, button */
-.intro {
+/* About: heading, current role, round photo, icons, button */
+.about {
   padding-block: 5rem 4.5rem;
   display: grid;
   justify-items: center;
@@ -314,24 +310,18 @@ onBeforeUnmount(() => {
   text-align: center;
 }
 
-.intro__title {
+.about__heading {
+  margin-bottom: 0;
+}
+
+.about__text {
   max-width: 34em;
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
   font-weight: 300;
   line-height: 1.4;
 }
 
-.intro__title strong {
-  font-weight: 700;
-}
-
-.intro__text {
-  max-width: 38em;
-  color: var(--clr-muted);
-  margin-top: -0.75rem;
-}
-
-.intro__photo {
+.about__photo {
   width: 200px;
   height: 200px;
   border-radius: 50%;

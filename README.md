@@ -25,13 +25,13 @@ src/
   style.css                    design tokens and shared classes
   App.vue                      page layout
   components/
-    SiteHero.vue               fixed header, blueprint hero, intro
+    SiteHero.vue               fixed header, blueprint hero, about me
     SummaryTile.vue            coloured tile card used in Employment and Projects
     SocialLinks.vue            round email / GitHub / LinkedIn icons
     EmploymentSection.vue      work history as tiles
     ProjectsSection.vue        professional projects as tiles
     AcademicSection.vue        university projects as plain text cards
-    AboutSection.vue           current role, skills, education
+    SkillsSection.vue          skills and education
     ContactSection.vue         footer with email and links
 ```
 

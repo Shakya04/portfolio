@@ -4,7 +4,7 @@ import SiteHero from './components/SiteHero.vue'
 import EmploymentSection from './components/EmploymentSection.vue'
 import ProjectsSection from './components/ProjectsSection.vue'
 import AcademicSection from './components/AcademicSection.vue'
-import AboutSection from './components/AboutSection.vue'
+import SkillsSection from './components/SkillsSection.vue'
 import ContactSection from './components/ContactSection.vue'
 </script>
 
@@ -18,7 +18,7 @@ import ContactSection from './components/ContactSection.vue'
     <ProjectsSection :projects="profile.professionalProjects" />
     <div class="container"><hr class="rule" /></div>
     <AcademicSection :projects="profile.academicProjects" />
-    <AboutSection :current="profile.current" :skills="profile.skills" :entries="profile.timeline" />
+    <SkillsSection :skills="profile.skills" :entries="profile.timeline" />
   </main>
   <ContactSection
     :name="profile.name"

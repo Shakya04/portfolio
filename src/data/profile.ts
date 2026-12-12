@@ -34,7 +34,6 @@ export interface Profile {
   name: string
   role: string
   location: string
-  intro: string
   current: string
   email: string
   links: Link[]
@@ -48,8 +47,6 @@ export const profile: Profile = {
   name: 'Gaurav Shakya',
   role: 'Full stack developer',
   location: 'Kathmandu',
-  intro:
-    'I build Vue front ends on Laravel back ends: the screens a billing counter, a hospital ward or a traveller relies on every day.',
   current: 'Software developer at Dzango Technologies, Sanepa, Lalitpur',
   email: 'gaurav404@proton.me',
   links: [

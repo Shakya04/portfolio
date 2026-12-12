@@ -3,7 +3,6 @@ import { computed } from 'vue'
 import type { TimelineEntry } from '../data/profile'
 
 const props = defineProps<{
-  current: string
   skills: { group: string; items: string[] }[]
   entries: TimelineEntry[]
 }>()
@@ -12,14 +11,13 @@ const study = computed(() => props.entries.filter((e) => e.kind === 'study'))
 </script>
 
 <template>
-  <section id="about" class="section about" aria-labelledby="about-title">
+  <section id="skills" class="section skills" aria-labelledby="skills-title">
     <div class="container">
-      <h2 id="about-title" class="section-heading">About me</h2>
-      <p class="about__now">Currently: {{ current }}</p>
+      <h2 id="skills-title" class="section-heading">Skills &amp; education</h2>
 
-      <div class="about__cols">
+      <div class="skills__cols">
         <div>
-          <h3 class="about__label">Skills</h3>
+          <h3 class="skills__label">Skills</h3>
           <dl class="list">
             <div v-for="s in skills" :key="s.group" class="list__row">
               <dt>{{ s.group }}</dt>
@@ -29,7 +27,7 @@ const study = computed(() => props.entries.filter((e) => e.kind === 'study'))
         </div>
 
         <div>
-          <h3 class="about__label">Education</h3>
+          <h3 class="skills__label">Education</h3>
           <dl class="list">
             <div v-for="e in study" :key="e.title" class="list__row">
               <dt>
@@ -48,22 +46,16 @@ const study = computed(() => props.entries.filter((e) => e.kind === 'study'))
 </template>
 
 <style scoped>
-.about {
+.skills {
   background: #f6f6f6;
 }
 
-.about__now {
-  text-align: center;
-  color: var(--clr-muted);
-  margin: -1.25rem 0 3rem;
-}
-
-.about__cols {
+.skills__cols {
   display: grid;
   gap: 3rem;
 }
 
-.about__label {
+.skills__label {
   font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -103,7 +95,7 @@ const study = computed(() => props.entries.filter((e) => e.kind === 'study'))
 }
 
 @media (min-width: 800px) {
-  .about__cols {
+  .skills__cols {
     grid-template-columns: 1fr 1fr;
     gap: 4rem;
   }
