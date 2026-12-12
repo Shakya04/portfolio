@@ -97,7 +97,7 @@ const dark = computed(() => props.index % 5 === 4)
 }
 
 .tile__art--dark {
-  color: var(--clr-text);
+  color: var(--clr-ink);
 }
 
 .tile__art--logo {

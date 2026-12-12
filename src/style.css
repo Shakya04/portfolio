@@ -3,10 +3,15 @@
   --clr-text: #272727;
   --clr-muted: #6b6b6b;
   --clr-bg: #fff;
+  --clr-bg-alt: #f6f6f6;
   --clr-rule: #e4e4e4;
   --clr-header: rgb(33 33 33 / 0.66);
   --clr-footer: #1a1a1a;
   --clr-link: #297acc;
+  /* Buttons that carry white text */
+  --clr-btn: #272727;
+  /* Dark text on surfaces that stay light in night mode */
+  --clr-ink: #272727;
 
   --blueprint-deep: #0f2150;
   --blueprint-mid: #24478f;
@@ -24,6 +29,29 @@
 
   --max-width: 1020px;
   --header-h: 64px;
+
+  color-scheme: light;
+}
+
+/* Night mode: set on <html> by the script in index.html and the menu toggle */
+:root[data-theme='dark'] {
+  --clr-text: #e4e8f1;
+  --clr-muted: #adb7cb;
+  --clr-bg: #222b3f;
+  --clr-bg-alt: #2a344b;
+  --clr-rule: #3e4a66;
+  --clr-header: rgb(27 34 52 / 0.8);
+  --clr-footer: #1b2234;
+  --clr-link: #8fc1f5;
+  --clr-btn: #43527a;
+
+  --blueprint-deep: #14224a;
+  --blueprint-mid: #203a70;
+  --blueprint-glow: #31589f;
+
+  --tile-3: #46506a;
+
+  color-scheme: dark;
 }
 
 *,
@@ -104,7 +132,7 @@ a {
   display: inline-block;
   padding: 0.85em 2.4em;
   border-radius: 999px;
-  background: var(--clr-text);
+  background: var(--clr-btn);
   color: #fff;
   text-decoration: none;
   text-transform: uppercase;
@@ -123,7 +151,7 @@ a {
   left: 1rem;
   top: -4rem;
   background: #fff;
-  color: var(--clr-text);
+  color: var(--clr-ink);
   padding: 0.5rem 1rem;
   z-index: 2000;
 }

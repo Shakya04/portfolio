@@ -47,7 +47,7 @@ const study = computed(() => props.entries.filter((e) => e.kind === 'study'))
 
 <style scoped>
 .skills {
-  background: #f6f6f6;
+  background: var(--clr-bg-alt);
 }
 
 .skills__cols {
