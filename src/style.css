@@ -8,6 +8,7 @@
   --clr-header: rgb(33 33 33 / 0.66);
   --clr-footer: #1a1a1a;
   --clr-link: #297acc;
+  --clr-orbit: #b9cbe6;
   /* Buttons that carry white text */
   --clr-btn: #272727;
   /* Dark text on surfaces that stay light in night mode */
@@ -43,6 +44,7 @@
   --clr-header: rgb(27 34 52 / 0.8);
   --clr-footer: #1b2234;
   --clr-link: #8fc1f5;
+  --clr-orbit: #566a94;
   --clr-btn: #43527a;
 
   --blueprint-deep: #14224a;
