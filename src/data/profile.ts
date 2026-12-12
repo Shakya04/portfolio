@@ -67,6 +67,15 @@ export const profile: Profile = {
   ],
   professionalProjects: [
     {
+      name: 'Trailofdays',
+      screenshot: trailofdaysShot,
+      url: 'https://app.trailofdays.com',
+      summary:
+        'A travel management app for tracking journeys, keeping travel documents linked to each trip, and setting the travel rules that apply.',
+      details: ['Travel history and stay rules monitored from an interactive dashboard.'],
+      stack: ['Vue.js', 'Laravel'],
+    },
+    {
       name: 'Restaurant management system',
       screenshot: restaurantShot,
       url: 'https://rmsdemo.starternepal.com/#/',
@@ -79,6 +88,14 @@ export const profile: Profile = {
       stack: ['Vue.js', 'Dzango'],
     },
     {
+      name: 'WineDecider',
+      screenshot: wineDeciderShot,
+      url: 'https://winedecider.com',
+      summary:
+        'A wine discovery platform for finding and comparing wines, keeping track of a cellar, and getting alerts on favourite wines and offers.',
+      stack: ['Livewire', 'Laravel'],
+    },
+    {
       name: 'Hospital management system',
       screenshot: hospitalShot,
       url: 'https://hmsdemo.starternepal.com/#/',
@@ -89,23 +106,6 @@ export const profile: Profile = {
         'Lab test records, billing and payment processing, and report generation.',
       ],
       stack: ['Vue.js', 'Dzango'],
-    },
-    {
-      name: 'Trailofdays',
-      screenshot: trailofdaysShot,
-      url: 'https://app.trailofdays.com',
-      summary:
-        'A travel management app for tracking journeys, keeping travel documents linked to each trip, and setting the travel rules that apply.',
-      details: ['Travel history and stay rules monitored from an interactive dashboard.'],
-      stack: ['Vue.js', 'Laravel'],
-    },
-    {
-      name: 'WineDecider',
-      screenshot: wineDeciderShot,
-      url: 'https://winedecider.com',
-      summary:
-        'A wine discovery platform for finding and comparing wines, keeping track of a cellar, and getting alerts on favourite wines and offers.',
-      stack: ['Livewire', 'Laravel'],
     },
   ],
   academicProjects: [

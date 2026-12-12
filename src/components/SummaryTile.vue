@@ -10,8 +10,6 @@ const props = defineProps<{
   details?: string[]
   /** Optional logo image; drawn on a white tile instead of the solid colour */
   image?: string
-  /** The image is a screenshot: fill the tile with it instead of centring it like a logo */
-  screenshot?: boolean
   /** Optional external link for the tile art and title, opened in a new tab */
   href?: string
   /** Position in the row; picks the tile colour */
@@ -34,7 +32,7 @@ const dark = computed(() => props.index % 5 === 4)
       v-if="!plain"
       :is="href ? 'a' : 'div'"
       class="tile__art"
-      :class="image ? (screenshot ? 'tile__art--shot' : 'tile__art--logo') : { 'tile__art--dark': dark }"
+      :class="image ? 'tile__art--logo' : { 'tile__art--dark': dark }"
       :style="image ? undefined : { background: colour }"
       :href="href"
       :target="href ? '_blank' : undefined"
@@ -108,19 +106,6 @@ const dark = computed(() => props.index % 5 === 4)
 .tile__art--logo img {
   width: 75%;
   height: auto;
-}
-
-.tile__art--shot {
-  aspect-ratio: 960 / 488;
-  padding: 0;
-  border: 1px solid var(--clr-rule);
-  overflow: hidden;
-}
-
-.tile__art--shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .tile:hover .tile__art {
