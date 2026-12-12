@@ -1,5 +1,9 @@
 import dzangoLogo from '../assets/logos/dzango.jpeg'
 import starterNepalLogo from '../assets/logos/starter-nepal.jpeg'
+import hospitalShot from '../assets/projects/hospital.webp'
+import restaurantShot from '../assets/projects/restaurant.webp'
+import trailofdaysShot from '../assets/projects/trailofdays.webp'
+import wineDeciderShot from '../assets/projects/winedecider.webp'
 
 export interface Link {
   label: string
@@ -12,6 +16,8 @@ export interface Project {
   details?: string[]
   context?: string
   stack?: string[]
+  /** Imported image URL shown on the project tile in place of the solid colour */
+  screenshot?: string
   /** Optional external link for the project tile, opened in a new tab */
   url?: string
 }
@@ -56,6 +62,8 @@ export const profile: Profile = {
   professionalProjects: [
     {
       name: 'Restaurant management system',
+      screenshot: restaurantShot,
+      url: 'https://rmsdemo.starternepal.com/#/',
       summary:
         'A web system that runs a restaurant end to end, from taking an order to closing the bill.',
       details: [
@@ -66,6 +74,8 @@ export const profile: Profile = {
     },
     {
       name: 'Hospital management system',
+      screenshot: hospitalShot,
+      url: 'https://hmsdemo.starternepal.com/#/',
       summary:
         'Patient records, staff, lab tests and billing in one place, with the reports a hospital needs to run.',
       details: [
@@ -76,6 +86,7 @@ export const profile: Profile = {
     },
     {
       name: 'Trailofdays',
+      screenshot: trailofdaysShot,
       url: 'https://app.trailofdays.com',
       summary:
         'A travel management app for tracking journeys, keeping travel documents linked to each trip, and setting the travel rules that apply.',
@@ -84,6 +95,7 @@ export const profile: Profile = {
     },
     {
       name: 'WineDecider',
+      screenshot: wineDeciderShot,
       url: 'https://winedecider.com',
       summary:
         'A wine discovery platform for finding and comparing wines, keeping track of a cellar, and getting alerts on favourite wines and offers.',

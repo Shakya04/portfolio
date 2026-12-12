@@ -167,8 +167,19 @@ a {
   grid-template-columns: repeat(auto-fit, minmax(220px, 300px));
 }
 
+/* Two large columns for project screenshots, one on small screens */
+.tile-row--shots {
+  grid-template-columns: repeat(2, minmax(0, 440px));
+}
+
+@media (max-width: 640px) {
+  .tile-row--shots {
+    grid-template-columns: minmax(0, 440px);
+  }
+}
+
 @media (max-width: 420px) {
-  .tile-row,
+  .tile-row:not(.tile-row--shots),
   .tile-row--wide {
     grid-template-columns: minmax(0, 260px);
   }
