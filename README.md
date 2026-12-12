@@ -27,7 +27,7 @@ src/
   components/
     SiteHero.vue               fixed header, blueprint hero, about me
     SummaryTile.vue            coloured tile card used in Employment and Projects
-    SocialLinks.vue            round email / GitHub / LinkedIn icons
+    SocialLinks.vue            round email and social profile icons
     EmploymentSection.vue      work history as tiles
     ProjectsSection.vue        professional projects as tiles
     AcademicSection.vue        university projects as plain text cards

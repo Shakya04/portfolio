@@ -43,6 +43,8 @@ export interface Profile {
   current: string
   email: string
   links: Link[]
+  /** Personal accounts, shown in About me and the Get in touch footer, not the menu */
+  socials: Link[]
   professionalProjects: Project[]
   academicProjects: Project[]
   timeline: TimelineEntry[]
@@ -58,6 +60,10 @@ export const profile: Profile = {
   links: [
     { label: 'GitHub', href: 'https://github.com/Shakya04' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/gaurv04' },
+  ],
+  socials: [
+    { label: 'Facebook', href: 'https://www.facebook.com/oi.gaurav/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/gaurv04__/' },
   ],
   professionalProjects: [
     {

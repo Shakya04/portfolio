@@ -23,7 +23,7 @@ import ContactSection from './components/ContactSection.vue'
   <ContactSection
     :name="profile.name"
     :email="profile.email"
-    :links="profile.links"
+    :links="[...profile.links, ...profile.socials]"
     :location="profile.location"
   />
 </template>

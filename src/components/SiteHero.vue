@@ -118,7 +118,7 @@ onBeforeUnmount(() => {
         height="220"
       />
     </SkillOrbit>
-    <SocialLinks :email="profile.email" :links="profile.links" />
+    <SocialLinks :email="profile.email" :links="[...profile.links, ...profile.socials]" />
     <a class="pill-btn" :href="`mailto:${profile.email}`">Get in touch</a>
   </section>
 </template>
