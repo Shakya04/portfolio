@@ -48,7 +48,7 @@ const iconFor = (label: string) => label.toLowerCase()
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 50%;
-  background: var(--clr-text);
+  background: var(--clr-btn);
   color: #fff;
   text-decoration: none;
   transition: background-color 200ms, color 200ms;

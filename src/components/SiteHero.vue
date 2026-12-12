@@ -19,6 +19,20 @@ const nav = [
 const open = ref(false)
 watch(open, (v) => document.body.classList.toggle('nav-open', v))
 
+// index.html sets the initial theme before first paint
+const night = ref(document.documentElement.dataset.theme === 'dark')
+
+function toggleNight() {
+  night.value = !night.value
+  const theme = night.value ? 'dark' : 'light'
+  document.documentElement.dataset.theme = theme
+  try {
+    localStorage.setItem('theme', theme)
+  } catch {
+    // Storage can be blocked; the choice then lasts until the page is reloaded
+  }
+}
+
 const header = ref<HTMLElement>()
 const toggle = ref<HTMLButtonElement>()
 
@@ -69,7 +83,19 @@ onBeforeUnmount(() => {
           <a :href="item.href" @click="open = false">{{ item.label }}</a>
         </li>
       </ul>
-      <SocialLinks class="nav__social" :email="profile.email" :links="profile.links" light />
+      <div class="nav__foot">
+        <SocialLinks class="nav__social" :email="profile.email" :links="profile.links" light />
+        <button class="night-toggle" type="button" :aria-pressed="night" title="Night mode" @click="toggleNight">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <g v-if="night" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </g>
+            <path v-else fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+          </svg>
+          <span class="night-toggle__label">Night mode</span>
+        </button>
+      </div>
     </nav>
   </header>
 
@@ -130,12 +156,25 @@ onBeforeUnmount(() => {
   z-index: 2;
 }
 
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
 .nav__list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   gap: 2rem;
+}
+
+/* Just above the menu breakpoint the links need less space to fit on one line */
+@media (max-width: 1100px) {
+  .nav__list {
+    gap: 1.25rem;
+  }
 }
 
 .nav__item a {
@@ -150,6 +189,41 @@ onBeforeUnmount(() => {
 
 .nav__item a:hover {
   color: #fff;
+}
+
+.night-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.75rem;
+  padding: 0;
+  color: rgb(255 255 255 / 0.8);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+  transition: color 150ms, background-color 200ms;
+}
+
+.night-toggle:hover {
+  color: #fff;
+}
+
+.night-toggle svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Icon only on desktop; the text still names the button for screen readers */
+.night-toggle__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .nav-toggle,
@@ -222,6 +296,8 @@ onBeforeUnmount(() => {
     z-index: 1;
     display: flex;
     flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     padding: calc(var(--header-h) + 1rem) 1.5rem 2rem;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -288,10 +364,39 @@ onBeforeUnmount(() => {
     outline-color: #fff;
   }
 
+  .nav__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.75rem;
+  }
+
   .nav__social {
     display: flex;
-    justify-content: flex-start;
-    padding-top: 1.75rem;
+  }
+
+  .night-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: auto;
+    margin-right: 0;
+    padding-inline: 1.1rem;
+    color: #fff;
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .night-toggle__label {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
   }
 }
 
@@ -307,7 +412,7 @@ onBeforeUnmount(() => {
     column-gap: 3rem;
   }
 
-  .nav__social {
+  .nav__foot {
     padding-top: 1rem;
   }
 }
