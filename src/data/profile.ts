@@ -155,7 +155,6 @@ export const profile: Profile = {
       title: 'BSc in Computer Science and Information Technology',
       org: 'National College of Computer Studies',
       place: 'Paknajol',
-      note: 'First division',
       kind: 'study',
     },
     {
@@ -164,7 +163,6 @@ export const profile: Profile = {
       title: '+2 in Science',
       org: 'National Integrated College',
       place: 'Dillibazar',
-      note: 'First division',
       kind: 'study',
     },
     {
@@ -173,7 +171,6 @@ export const profile: Profile = {
       title: 'SLC',
       org: 'Bhotebahal Deep High School',
       place: 'Bhotebahal',
-      note: 'Distinction',
       kind: 'study',
     },
   ],
