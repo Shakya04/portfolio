@@ -40,10 +40,10 @@ src/
   App.vue                      page layout
   components/
     SiteHero.vue               fixed header, theme toggle, blueprint hero, about me
-    SummaryTile.vue            tile card used in Employment, Projects and Academic Projects
+    SummaryTile.vue            tile card used in Employment and Academic Projects
     SocialLinks.vue            round email and social profile icons
     EmploymentSection.vue      work history as tiles
-    ProjectsSection.vue        professional projects as tiles
+    ProjectsSection.vue        professional projects as an auto-sliding showcase
     AcademicSection.vue        university projects as plain tiles
     SkillOrbit.vue             skills circling the photo in About me
     EducationSection.vue       education
