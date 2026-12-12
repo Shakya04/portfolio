@@ -19,20 +19,41 @@ const nav = [
 const open = ref(false)
 watch(open, (v) => document.body.classList.toggle('nav-open', v))
 
+const header = ref<HTMLElement>()
+const toggle = ref<HTMLButtonElement>()
+
 function onKey(e: KeyboardEvent) {
-  if (e.key === 'Escape') open.value = false
+  if (e.key !== 'Escape' || !open.value) return
+  open.value = false
+  toggle.value?.focus()
 }
-onMounted(() => window.addEventListener('keydown', onKey))
+
+// Tabbing past the last link would land on the page hidden behind the menu
+function onFocusOut(e: FocusEvent) {
+  const next = e.relatedTarget as Node | null
+  if (next && !header.value?.contains(next)) open.value = false
+}
+
+// The menu only exists on narrow screens, so don't leave scrolling locked on wide ones
+const wide = window.matchMedia('(min-width: 961px)')
+const onWide = () => (open.value = false)
+
+onMounted(() => {
+  window.addEventListener('keydown', onKey)
+  wide.addEventListener('change', onWide)
+})
 onBeforeUnmount(() => {
+  wide.removeEventListener('change', onWide)
   window.removeEventListener('keydown', onKey)
   document.body.classList.remove('nav-open')
 })
 </script>
 
 <template>
-  <header class="header" :class="{ 'is-open': open }">
-    <a class="site-title" href="#home">{{ profile.name }}</a>
+  <header ref="header" class="header" :class="{ 'is-open': open }" @focusout="onFocusOut">
+    <a class="site-title" href="#home" @click="open = false">{{ profile.name }}</a>
     <button
+      ref="toggle"
       class="nav-toggle"
       type="button"
       :aria-expanded="open"
@@ -43,11 +64,12 @@ onBeforeUnmount(() => {
       <span class="hamburger" aria-hidden="true"></span>
     </button>
     <nav id="site-nav" class="nav" aria-label="Main">
-      <ul>
-        <li v-for="item in nav" :key="item.href">
+      <ul class="nav__list">
+        <li v-for="(item, i) in nav" :key="item.href" class="nav__item" :style="{ '--i': i }">
           <a :href="item.href" @click="open = false">{{ item.label }}</a>
         </li>
       </ul>
+      <SocialLinks class="nav__social" :email="profile.email" :links="profile.links" light />
     </nav>
   </header>
 
@@ -83,9 +105,18 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   padding-inline: 1.5rem;
+  color: #fff;
+}
+
+/* The blur sits on a pseudo-element: on .header itself it would become the
+   containing block of the fixed mobile menu and shrink it to the header's height */
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--clr-header);
   backdrop-filter: blur(6px);
-  color: #fff;
 }
 
 .site-title {
@@ -99,7 +130,7 @@ onBeforeUnmount(() => {
   z-index: 2;
 }
 
-.nav ul {
+.nav__list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -107,7 +138,7 @@ onBeforeUnmount(() => {
   gap: 2rem;
 }
 
-.nav a {
+.nav__item a {
   color: rgb(255 255 255 / 0.8);
   text-decoration: none;
   text-transform: uppercase;
@@ -117,20 +148,26 @@ onBeforeUnmount(() => {
   transition: color 150ms;
 }
 
-.nav a:hover {
+.nav__item a:hover {
   color: #fff;
 }
 
-.nav-toggle {
+.nav-toggle,
+.nav__social {
   display: none;
 }
 
 @media (max-width: 960px) {
   .nav-toggle {
-    display: block;
+    display: grid;
+    place-items: center;
     position: relative;
     z-index: 2;
-    padding: 1rem 0.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.6rem;
+    padding: 0;
+    color: inherit;
     background: transparent;
     border: 0;
     cursor: pointer;
@@ -177,31 +214,107 @@ onBeforeUnmount(() => {
     opacity: 0;
   }
 
+  /* Full-screen menu: a sheet of the hero's blueprint paper. Each link sits on
+     a drafting line that is drawn in from the left when the menu opens. */
   .nav {
     position: fixed;
     inset: 0;
-    display: grid;
-    place-items: center;
-    background: rgb(26 26 26 / 0.97);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--header-h) + 1rem) 1.5rem 2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background:
+      linear-gradient(var(--blueprint-line) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(var(--blueprint-deep), var(--blueprint-mid));
     opacity: 0;
     visibility: hidden;
-    transition: opacity 250ms, visibility 0s linear 250ms;
+    transition: opacity 200ms, visibility 0s linear 200ms;
   }
 
   .is-open .nav {
     opacity: 1;
     visibility: visible;
-    transition: opacity 250ms;
+    transition: opacity 200ms;
   }
 
-  .nav ul {
+  .nav__list {
+    flex: 1 0 auto;
     flex-direction: column;
-    align-items: center;
-    gap: 2rem;
+    gap: 0;
   }
 
-  .nav a {
-    font-size: 1.1rem;
+  .nav .nav__item {
+    position: relative;
+    flex: 1 0 2.75rem;
+    max-height: 5rem;
+    display: flex;
+  }
+
+  .nav .nav__item::after {
+    content: '';
+    position: absolute;
+    inset: auto -1.5rem 0;
+    height: 1px;
+    background: rgb(255 255 255 / 0.3);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .is-open .nav .nav__item::after {
+    transform: none;
+    transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 40ms);
+  }
+
+  .nav .nav__item a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-size: clamp(1.25rem, 4svh, 1.9rem);
+    line-height: 1;
+    letter-spacing: 0.08em;
+  }
+
+  .nav .nav__item a:hover,
+  .nav .nav__item a:active {
+    background: linear-gradient(90deg, rgb(255 255 255 / 0.12), transparent);
+    box-shadow: -1.5rem 0 rgb(255 255 255 / 0.12);
+  }
+
+  .header :focus-visible {
+    outline-color: #fff;
+  }
+
+  .nav__social {
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 1.75rem;
+  }
+}
+
+/* Phones held sideways: two columns so every link fits without scrolling */
+@media (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  .nav {
+    padding-block: var(--header-h) 1rem;
+  }
+
+  .nav__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+  }
+
+  .nav__social {
+    padding-top: 1rem;
+  }
+}
+
+@media (max-width: 960px) and (prefers-reduced-motion: reduce) {
+  .is-open .nav .nav__item::after {
+    transition: none;
   }
 }
 
