@@ -149,13 +149,15 @@ const host = (url: string) => new URL(url).hostname
                 <ul v-if="p.details?.length" class="slide__details">
                   <li v-for="d in p.details" :key="d">{{ d }}</li>
                 </ul>
-                <ul v-if="p.stack?.length" class="tags" aria-label="Built with">
-                  <li v-for="s in p.stack" :key="s">{{ s }}</li>
-                </ul>
-                <a v-if="p.url" class="visit" :href="p.url" target="_blank" rel="noopener">
-                  Visit site
-                  <span class="visually-hidden">: {{ p.name }} (opens in a new tab)</span>
-                </a>
+                <div class="slide__foot">
+                  <ul v-if="p.stack?.length" class="tags" aria-label="Built with">
+                    <li v-for="s in p.stack" :key="s">{{ s }}</li>
+                  </ul>
+                  <a v-if="p.url" class="visit" :href="p.url" target="_blank" rel="noopener">
+                    Visit site
+                    <span class="visually-hidden">: {{ p.name }} (opens in a new tab)</span>
+                  </a>
+                </div>
               </div>
             </article>
           </div>
@@ -175,6 +177,7 @@ const host = (url: string) => new URL(url).hostname
             :key="p.name"
             class="picker__btn"
             type="button"
+            :aria-label="p.name"
             :aria-current="i === index ? 'true' : undefined"
             @click="go(i)"
           >
@@ -187,7 +190,7 @@ const host = (url: string) => new URL(url).hostname
                 :style="{ animationDuration: `${SLIDE_MS}ms` }"
               />
             </span>
-            {{ p.name }}
+            <span class="picker__name">{{ p.name }}</span>
           </button>
         </div>
       </div>
@@ -483,10 +486,43 @@ const host = (url: string) => new URL(url).hostname
     gap: 1.5rem;
   }
 
+  /* Keep stacked slides short: no description, and the tags share a line with the link */
+  .slide__summary,
+  .slide__details {
+    display: none;
+  }
+
+  .slide__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .tags,
+  .visit {
+    margin-top: 0;
+  }
+
+  .visit {
+    flex-shrink: 0;
+    margin-left: auto;
+    padding-inline: 1.4em;
+  }
+
+  /* One full-width progress bar for the current project; its name is already on the slide */
   .picker {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem 1rem;
+    display: block;
+  }
+
+  .picker__btn {
+    width: 100%;
+  }
+
+  .picker__btn:not([aria-current]),
+  .picker__name {
+    display: none;
   }
 
   /* Level with the screenshot (960 by 488) instead of the text */

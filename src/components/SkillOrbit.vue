@@ -17,7 +17,10 @@ defineProps<{ skills: string[] }>()
       >
         <div class="orbit__skill">
           <span class="orbit__icon" aria-hidden="true">
-            <svg v-if="skillIcons[s]" viewBox="0 0 24 24"><path :d="skillIcons[s]" fill="currentColor" /></svg>
+            <svg v-if="skillIcons[s]" viewBox="0 0 24 24">
+              <path v-if="skillIcons[s].back" :d="skillIcons[s].back.path" :fill="skillIcons[s].back.colour" />
+              <path :d="skillIcons[s].path" :fill="skillIcons[s].colour" />
+            </svg>
             <template v-else>{{ s.charAt(0) }}</template>
           </span>
           <span class="orbit__label">{{ s }}</span>
