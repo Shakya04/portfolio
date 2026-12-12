@@ -5,7 +5,7 @@ import type { Project } from '../data/profile'
 const props = defineProps<{ projects: Project[] }>()
 
 /** Time each project stays up; also drives the progress bar */
-const SLIDE_MS = 6000
+const SLIDE_MS = 3000
 
 const track = ref<HTMLElement | null>(null)
 const index = ref(0)
