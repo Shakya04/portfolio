@@ -47,7 +47,7 @@ export const profile: Profile = {
   name: 'Gaurav Shakya',
   role: 'Full stack developer',
   location: 'Kathmandu',
-  current: 'Software developer at Dzango Technologies, Sanepa, Lalitpur',
+  current: 'software developer at Dzango Technologies',
   email: 'gaurav404@proton.me',
   links: [
     { label: 'GitHub', href: 'https://github.com/Shakya04' },
