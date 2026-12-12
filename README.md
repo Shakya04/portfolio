@@ -19,7 +19,8 @@ npm run typecheck # type-checks without building
 All text lives in `src/data/profile.ts`, typed by the `Profile` interface.
 Add a project, job or skill there; the components pick it up automatically.
 
-Skill icons live in `src/data/skillIcons.ts`, keyed by skill name. A skill
+Skill icons and their brand colours live in `src/data/skillIcons.ts`, keyed by
+skill name. A skill
 without an icon shows its first letter.
 
 ## Light and night mode
