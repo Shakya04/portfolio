@@ -34,24 +34,24 @@
   color-scheme: light;
 }
 
-/* Night mode: set on <html> by the script in index.html and the menu toggle */
+/* Night mode, neutral charcoal so the blueprint blue stands out: set on <html> by the script in index.html and the menu toggle */
 :root[data-theme='dark'] {
-  --clr-text: #e4e8f1;
-  --clr-muted: #adb7cb;
-  --clr-bg: #222b3f;
-  --clr-bg-alt: #2a344b;
-  --clr-rule: #3e4a66;
-  --clr-header: rgb(27 34 52 / 0.8);
-  --clr-footer: #1b2234;
-  --clr-link: #8fc1f5;
-  --clr-orbit: #566a94;
-  --clr-btn: #43527a;
+  --clr-text: #e8eaed;
+  --clr-muted: #a6acb8;
+  --clr-bg: #16181d;
+  --clr-bg-alt: #1e2127;
+  --clr-rule: #333842;
+  --clr-header: rgb(16 18 22 / 0.8);
+  --clr-footer: #0e1013;
+  --clr-link: #6cb2ff;
+  --clr-orbit: #4b5261;
+  --clr-btn: #3a414e;
 
   --blueprint-deep: #14224a;
   --blueprint-mid: #203a70;
   --blueprint-glow: #31589f;
 
-  --tile-3: #46506a;
+  --tile-3: #3a404c;
 
   color-scheme: dark;
 }
