@@ -31,7 +31,8 @@ src/
     EmploymentSection.vue      work history as tiles
     ProjectsSection.vue        professional projects as tiles
     AcademicSection.vue        university projects as plain text cards
-    SkillsSection.vue          skills and education
+    SkillOrbit.vue             skills circling the photo in About me
+    EducationSection.vue       education
     ContactSection.vue         footer with email and links
 ```
 

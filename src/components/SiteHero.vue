@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { Profile } from '../data/profile'
+import SkillOrbit from './SkillOrbit.vue'
 import SocialLinks from './SocialLinks.vue'
 import photo from '../assets/me.jpg'
 
@@ -12,7 +13,7 @@ const nav = [
   { label: 'Employment', href: '#employment' },
   { label: 'Projects', href: '#projects' },
   { label: 'Academic', href: '#academic' },
-  { label: 'Skills', href: '#skills' },
+  { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -108,13 +109,15 @@ onBeforeUnmount(() => {
   <section id="about" class="about container" aria-labelledby="about-title">
     <h2 id="about-title" class="section-heading about__heading">About me</h2>
     <p class="about__text">Currently {{ profile.current }}</p>
-    <img
-      class="about__photo"
-      :src="photo"
-      :alt="`Portrait of ${profile.name}`"
-      width="200"
-      height="200"
-    />
+    <SkillOrbit :skills="profile.skills.flatMap((s) => s.items)">
+      <img
+        class="about__photo"
+        :src="photo"
+        :alt="`Portrait of ${profile.name}`"
+        width="220"
+        height="220"
+      />
+    </SkillOrbit>
     <SocialLinks :email="profile.email" :links="profile.links" />
     <a class="pill-btn" :href="`mailto:${profile.email}`">Get in touch</a>
   </section>
@@ -521,6 +524,8 @@ onBeforeUnmount(() => {
 
 /* About: heading, current role, round photo, icons, button */
 .about {
+  /* The turning skill orbit must never add sideways scrolling */
+  overflow-x: clip;
   padding-block: 5rem 4.5rem;
   display: grid;
   justify-items: center;
@@ -540,8 +545,9 @@ onBeforeUnmount(() => {
 }
 
 .about__photo {
-  width: 200px;
-  height: 200px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
 }

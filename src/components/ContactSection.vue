@@ -44,7 +44,7 @@ const year = new Date().getFullYear()
         <a href="#employment">Employment</a>
         <a href="#projects">Projects</a>
         <a href="#academic">Academic</a>
-        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
       </nav>
       <p class="footer__copyright">© {{ year }} {{ name }} · {{ location }}, Nepal</p>
     </div>
