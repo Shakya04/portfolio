@@ -81,7 +81,7 @@ onBeforeUnmount(() => {
 
   <section id="about" class="about container" aria-labelledby="about-title">
     <h2 id="about-title" class="section-heading about__heading">About me</h2>
-    <p class="about__text">Currently: {{ profile.current }}</p>
+    <p class="about__text">Currently {{ profile.current }}</p>
     <img
       class="about__photo"
       :src="photo"
