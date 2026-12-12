@@ -6,13 +6,12 @@
     <meta name="description" content="Gaurav Shakya — full stack developer in Kathmandu working with Vue.js and Laravel." />
     <meta name="theme-color" content="#0f2150" />
     <script>
-      // Set the theme before first paint: the saved choice, else the system preference
+      // Set the theme before first paint: the saved choice, else light
       ;(function () {
-        var saved = null
+        var dark = false
         try {
-          saved = localStorage.getItem('theme')
+          dark = localStorage.getItem('theme') === 'dark'
         } catch (e) {}
-        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
       })()
     </script>

@@ -4,11 +4,14 @@ A single-page portfolio built with Vue 3, TypeScript and Vite.
 
 ## Run it
 
+Needs Node 20 (see `.nvmrc`; `nvm use` picks it up).
+
 ```bash
 npm install
 npm run dev       # http://localhost:5173
 npm run build     # type-checks, then builds to dist/
 npm run preview   # serves the built site
+npm run typecheck # type-checks without building
 ```
 
 ## Editing content
@@ -16,21 +19,32 @@ npm run preview   # serves the built site
 All text lives in `src/data/profile.ts`, typed by the `Profile` interface.
 Add a project, job or skill there; the components pick it up automatically.
 
+Skill icons live in `src/data/skillIcons.ts`, keyed by skill name. A skill
+without an icon shows its first letter.
+
+## Light and night mode
+
+The site opens in light mode. The toggle in the menu switches to night mode and
+saves the choice in `localStorage`. A small inline script in `index.html` applies
+it before first paint, and the night colours are the
+`:root[data-theme='dark']` tokens in `src/style.css`.
+
 ## Structure
 
 ```
 src/
   data/profile.ts              content and types
-  assets/                      portrait photo
+  data/skillIcons.ts           skill icons, keyed by name
+  assets/                      portrait photo, company logos, project screenshots
   style.css                    design tokens and shared classes
   App.vue                      page layout
   components/
-    SiteHero.vue               fixed header, blueprint hero, about me
-    SummaryTile.vue            coloured tile card used in Employment and Projects
+    SiteHero.vue               fixed header, theme toggle, blueprint hero, about me
+    SummaryTile.vue            tile card used in Employment, Projects and Academic Projects
     SocialLinks.vue            round email and social profile icons
     EmploymentSection.vue      work history as tiles
     ProjectsSection.vue        professional projects as tiles
-    AcademicSection.vue        university projects as plain text cards
+    AcademicSection.vue        university projects as plain tiles
     SkillOrbit.vue             skills circling the photo in About me
     EducationSection.vue       education
     ContactSection.vue         footer with email and links
